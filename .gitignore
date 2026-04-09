@@ -1,0 +1,25 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+.DS_Store
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+.pnpm-store/
+.idea/
+.vscode/
+
+# Backend specifics
+backend/dist/
+backend/coverage/
+.playwright-mcp/
+instagram-*.txt
+instagram-*.md
+instagram-*.json
+*.log
+
+# Frontend specifics
+frontend/dist/
+frontend/.eslintcache
