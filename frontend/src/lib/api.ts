@@ -55,3 +55,11 @@ export const buildAvatarProxyUrl = (avatarUrl: string | null | undefined) => {
 
   return `/api/avatar?url=${encodeURIComponent(avatarUrl)}`
 }
+
+export const buildMediaProxyUrl = (mediaUrl: string | null | undefined) => {
+  if (!mediaUrl) {
+    return null
+  }
+
+  return `/api/media?url=${encodeURIComponent(mediaUrl)}`
+}

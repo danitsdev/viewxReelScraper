@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent, SVGProps } from 'react'
 
-import { ApiError, buildAvatarProxyUrl, fetchRecentReelsOverview, fetchReelDetail } from './lib/api'
+import { ApiError, buildAvatarProxyUrl, buildMediaProxyUrl, fetchRecentReelsOverview, fetchReelDetail } from './lib/api'
 import type { RecentReelsResponse, ReelItem } from './types/api'
 import { translations, type Language } from './translations'
 
@@ -448,6 +448,7 @@ export default function App() {
 
 function ReelCard({ reel, isActive, onOpen, lang }: { reel: ReelItem; isActive: boolean; onOpen: () => void; lang: Language }) {
   const t = translations[lang]
+  const coverUrl = buildMediaProxyUrl(reel.coverUrl)
 
   return (
     <button
@@ -459,8 +460,8 @@ function ReelCard({ reel, isActive, onOpen, lang }: { reel: ReelItem; isActive: 
       ].join(' ')}
     >
       {/* Background Image */}
-      {reel.coverUrl ? (
-        <img className="absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-60" src={reel.coverUrl} alt={reel.shortcode} />
+      {coverUrl ? (
+        <img className="absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-700 group-hover:scale-105 group-hover:opacity-60" src={coverUrl} alt={reel.shortcode} />
       ) : (
         <div className="absolute inset-0 bg-[#111] flex items-center justify-center text-xs text-slate-600 font-medium">{t.coverUnavailable}</div>
       )}
@@ -535,6 +536,7 @@ function ReelModal({ reel, onClose, lang }: { reel: ReelItem | null; onClose: ()
   }
 
   const isCopied = copiedShortcode === reel.shortcode
+  const coverUrl = buildMediaProxyUrl(reel.coverUrl)
 
   // Calculate Engagement based on Views
   const totalEngagement = (reel.likes ?? 0) + (reel.comments ?? 0);
@@ -572,8 +574,8 @@ function ReelModal({ reel, onClose, lang }: { reel: ReelItem | null; onClose: ()
 
         {/* Left Side: Video/Image Area */}
         <div className="relative w-full h-[35vh] md:h-auto md:w-5/12 bg-black flex items-center justify-center overflow-hidden shrink-0 group p-3 md:p-4">
-          {reel.coverUrl && (
-             <img className="h-full w-full object-cover opacity-30 blur-2xl scale-125 absolute inset-0" src={reel.coverUrl} alt="Background blur" />
+          {coverUrl && (
+             <img className="h-full w-full object-cover opacity-30 blur-2xl scale-125 absolute inset-0" src={coverUrl} alt="Background blur" />
           )}
           <div className="relative z-10 h-full aspect-[9/16] max-w-full overflow-hidden rounded-[1.4rem] bg-black shadow-[0_0_30px_rgba(0,0,0,0.45)]">
             {isPlaying && reel.videoUrl ? (
@@ -584,8 +586,8 @@ function ReelModal({ reel, onClose, lang }: { reel: ReelItem | null; onClose: ()
                 autoPlay
                 playsInline
               />
-            ) : reel.coverUrl ? (
-              <img className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" src={reel.coverUrl} alt={reel.shortcode} />
+            ) : coverUrl ? (
+              <img className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" src={coverUrl} alt={reel.shortcode} />
             ) : (
               <div className="w-full h-full bg-[#0a0a0a] flex items-center justify-center">
                 <VideoIcon className="h-16 w-16 text-white/10" />
